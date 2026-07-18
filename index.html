@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PT Tuyul Digital — Jasa Pembuatan Website & Landing Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #14110d;
+    --bg-alt: #1c1712;
+    --bg-alt-2: #221b14;
+    --ink: #f3ecdd;
+    --muted: #a9987f;
+    --accent: #f2a93b;
+    --accent-dim: #8a6a2a;
+    --teal: #4e7c6e;
+    --line: rgba(243,236,221,0.12);
+    --line-strong: rgba(243,236,221,0.22);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--accent); color:#14110d;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1160px; margin:0 auto; padding:0 28px;}
+
+  h1,h2,h3,h4{font-family:'Fraunces', serif; font-weight:600; line-height:1.08; letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:16px;
+  }
+
+  /* signature: tuyul eyes mark */
+  .eyes{display:inline-flex; gap:6px; align-items:center;}
+  .eyes span{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--accent);
+    box-shadow:0 0 6px 1px rgba(242,169,59,0.7);
+    animation: blink 5.5s infinite;
+  }
+  .eyes span:nth-child(2){animation-delay:.12s;}
+  @keyframes blink{
+    0%, 92%, 100% { opacity:1; transform:scaleY(1); }
+    95% { opacity:.3; transform:scaleY(0.15); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .eyes span{animation:none;}
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(20,17,13,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+    max-width:1160px; margin:0 auto;
+  }
+  .logo{
+    display:flex; align-items:center; gap:12px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:19px;
+    color:var(--ink);
+  }
+  .logo .name b{color:var(--accent); font-style:italic; font-weight:600;}
+  .navlinks{display:flex; gap:34px; align-items:center;}
+  .navlinks a{
+    font-size:14.5px; color:var(--muted);
+    transition:color .2s ease;
+    position:relative;
+  }
+  .navlinks a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'Space Grotesk';
+    font-size:14px; font-weight:600;
+    background:var(--accent); color:#1c1408;
+    padding:10px 20px; border-radius:100px;
+    transition:transform .2s ease, box-shadow .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(242,169,59,0.3);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--ink);}
+  .mobile-menu{
+    display:none; flex-direction:column; gap:0;
+    background:var(--bg-alt); border-top:1px solid var(--line);
+  }
+  .mobile-menu a{
+    padding:16px 28px; border-bottom:1px solid var(--line);
+    color:var(--muted); font-size:15px;
+  }
+  .mobile-menu.open{display:flex;}
+
+  @media (max-width:860px){
+    .navlinks, .nav-cta.desktop-only{display:none;}
+    .burger{display:flex;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding:150px 0 90px;
+    background:
+      radial-gradient(ellipse 700px 420px at 82% 18%, rgba(242,169,59,0.14), transparent 60%),
+      radial-gradient(ellipse 600px 500px at 8% 90%, rgba(78,124,110,0.16), transparent 60%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(243,236,221,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(243,236,221,0.025) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(ellipse 900px 600px at 60% 30%, black, transparent 75%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:50px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .hero h1{
+    font-size:clamp(2.4rem, 5.6vw, 4.1rem);
+    color:var(--ink);
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--accent);
+  }
+  .hero p.lede{
+    margin-top:22px; max-width:520px;
+    font-size:17px; color:var(--muted);
+  }
+  .hero-actions{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:100px;
+    font-size:14.5px; font-weight:600;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+    cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent); color:#1c1408;}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 22px rgba(242,169,59,0.32);}
+  .btn-ghost{border-color:var(--line-strong); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+  .hero-card{
+    position:relative;
+    background:var(--bg-alt);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:30px;
+  }
+  .hero-card .eyes{margin-bottom:18px;}
+  .hero-card .ghost-line{
+    font-family:'Space Mono'; font-size:12.5px; color:var(--muted);
+    display:flex; justify-content:space-between; padding:12px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-card .ghost-line:last-child{border-bottom:none;}
+  .hero-card .ghost-line b{color:var(--ink); font-weight:600;}
+
+  .stats-row{
+    margin-top:70px;
+    display:grid; grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--line);
+    position:relative; z-index:2;
+  }
+  .stat{padding:26px 20px 0; border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Fraunces'; font-size:2.1rem; color:var(--accent); font-weight:600;}
+  .stat .label{font-size:13px; color:var(--muted); margin-top:4px;}
+  @media (max-width:700px){
+    .stats-row{grid-template-columns:1fr; }
+    .stat{border-right:none; border-bottom:1px solid var(--line); padding-bottom:20px;}
+  }
+
+  /* ---------- Section shared ---------- */
+  section{padding:110px 0;}
+  .section-head{max-width:640px; margin-bottom:60px;}
+  .section-head h2{font-size:clamp(1.8rem, 3.4vw, 2.6rem);}
+  .section-head p{color:var(--muted); margin-top:16px; font-size:16px;}
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- Tentang ---------- */
+  #tentang{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .tentang-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start;}
+  @media (max-width:860px){.tentang-grid{grid-template-columns:1fr;}}
+  .tentang-grid p{color:var(--muted); margin-bottom:16px; font-size:15.5px;}
+  .tentang-grid p b{color:var(--ink);}
+  .value-list{display:flex; flex-direction:column; gap:22px;}
+  .value-item{display:flex; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--line);}
+  .value-item:last-child{border-bottom:none;}
+  .value-item .mark{font-family:'Space Mono'; color:var(--accent); font-size:13px; padding-top:4px;}
+  .value-item h4{font-size:16.5px; margin-bottom:6px;}
+  .value-item p{font-size:14px; color:var(--muted); margin:0;}
+
+  /* ---------- Layanan ---------- */
+  .service-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:16px; overflow:hidden;
+  }
+  @media (max-width:900px){.service-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.service-grid{grid-template-columns:1fr;}}
+  .service-card{
+    background:var(--bg); padding:32px 26px;
+    transition:background .25s ease;
+  }
+  .service-card:hover{background:var(--bg-alt-2);}
+  .service-card .tag{font-family:'Space Mono'; font-size:11.5px; color:var(--teal); letter-spacing:.1em;}
+  .service-card h3{font-size:20px; margin:14px 0 12px; font-weight:600;}
+  .service-card p{font-size:14px; color:var(--muted); margin-bottom:16px;}
+  .service-card ul{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .service-card li{font-size:13px; color:var(--muted); display:flex; gap:8px;}
+  .service-card li::before{content:"◆"; color:var(--accent); font-size:8px; margin-top:5px;}
+
+  /* ---------- Proses ---------- */
+  #proses{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .proses-list{display:flex; flex-direction:column;}
+  .proses-item{
+    display:grid; grid-template-columns:90px 1fr; gap:28px;
+    padding:30px 0; border-bottom:1px solid var(--line);
+  }
+  .proses-item:last-child{border-bottom:none;}
+  .proses-item .step-num{font-family:'Fraunces'; font-size:2.4rem; color:transparent; -webkit-text-stroke:1px var(--accent-dim); font-weight:600;}
+  .proses-item h4{font-size:19px; margin-bottom:8px;}
+  .proses-item p{color:var(--muted); font-size:14.5px; max-width:560px;}
+  @media (max-width:600px){ .proses-item{grid-template-columns:50px 1fr;} .proses-item .step-num{font-size:1.6rem;} }
+
+  /* ---------- Paket ---------- */
+  .price-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){.price-grid{grid-template-columns:1fr;}}
+  .price-card{
+    border:1px solid var(--line); border-radius:18px; padding:34px 28px;
+    display:flex; flex-direction:column;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .price-card:hover{transform:translateY(-4px); border-color:var(--line-strong);}
+  .price-card.featured{
+    background:var(--bg-alt-2); border-color:var(--accent-dim);
+    position:relative;
+  }
+  .price-card.featured::before{
+    content:"PALING DIPILIH";
+    position:absolute; top:-12px; left:28px;
+    background:var(--accent); color:#1c1408;
+    font-family:'Space Mono'; font-size:10.5px; letter-spacing:.08em;
+    padding:5px 12px; border-radius:100px;
+  }
+  .price-card h3{font-size:20px; margin-bottom:6px;}
+  .price-card .price-tagline{font-size:13.5px; color:var(--muted); margin-bottom:20px;}
+  .price-card .price{font-family:'Fraunces'; font-size:2rem; color:var(--accent); margin-bottom:4px;}
+  .price-card .price span{font-family:'Space Grotesk'; font-size:13px; color:var(--muted);}
+  .price-card ul{list-style:none; margin:24px 0; display:flex; flex-direction:column; gap:12px; flex:1;}
+  .price-card li{font-size:14px; color:var(--muted); display:flex; gap:10px;}
+  .price-card li::before{content:"—"; color:var(--accent);}
+  .price-card .btn{justify-content:center; width:100%;}
+
+  /* ---------- Testimoni ---------- */
+  #testimoni{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .testi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  @media (max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+  .testi-card{
+    background:var(--bg); border:1px solid var(--line); border-radius:16px;
+    padding:28px; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .testi-card q{font-size:15px; color:var(--ink); font-style:italic; font-family:'Fraunces'; line-height:1.5; display:block; margin-bottom:22px;}
+  .testi-who{display:flex; align-items:center; gap:12px;}
+  .avatar{
+    width:38px; height:38px; border-radius:50%;
+    background:var(--bg-alt-2); display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono'; color:var(--accent); font-size:13px; border:1px solid var(--line);
+  }
+  .testi-who .role{font-size:12.5px; color:var(--muted);}
+  .testi-who .nm{font-size:14px; font-weight:600;}
+
+  /* ---------- Portofolio ---------- */
+  #portofolio{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .filter-tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px;}
+  .filter-tab{
+    font-family:'Space Mono'; font-size:12px; letter-spacing:.05em;
+    padding:9px 18px; border-radius:100px; border:1px solid var(--line-strong);
+    color:var(--muted); cursor:pointer; background:transparent;
+    transition:all .2s ease;
+  }
+  .filter-tab:hover{color:var(--ink); border-color:var(--accent);}
+  .filter-tab.active{background:var(--accent); color:#1c1408; border-color:var(--accent);}
+
+  .portfolio-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:900px){.portfolio-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.portfolio-grid{grid-template-columns:1fr;}}
+
+  .portfolio-card{
+    background:var(--bg); border:1px solid var(--line); border-radius:16px;
+    overflow:hidden; transition:transform .25s ease, border-color .25s ease;
+  }
+  .portfolio-card:hover{transform:translateY(-4px); border-color:var(--line-strong);}
+  .portfolio-thumb{
+    height:150px; position:relative; overflow:hidden;
+    display:flex; align-items:flex-end; padding:16px;
+  }
+  .portfolio-thumb::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(20,17,13,0.15), rgba(20,17,13,0.55)),
+      repeating-linear-gradient(135deg, rgba(243,236,221,0.05) 0 2px, transparent 2px 18px);
+  }
+  .portfolio-thumb .eyes{position:relative; z-index:1;}
+  .portfolio-thumb .eyes span{width:8px; height:8px;}
+  .portfolio-thumb img{
+    position:absolute; inset:0; width:100%; height:100%;
+    object-fit:cover; z-index:0;
+  }
+  .t-1{background:linear-gradient(135deg,#8a6a2a,#4e7c6e);}
+  .t-2{background:linear-gradient(135deg,#4e7c6e,#221b14);}
+  .t-3{background:linear-gradient(135deg,#f2a93b,#3a2c11);}
+  .t-4{background:linear-gradient(135deg,#3a4a44,#14110d);}
+  .t-5{background:linear-gradient(135deg,#8a6a2a,#221b14);}
+  .t-6{background:linear-gradient(135deg,#4e7c6e,#f2a93b);}
+
+  .portfolio-body{padding:22px;}
+  .portfolio-body .tag{font-family:'Space Mono'; font-size:11px; color:var(--teal); letter-spacing:.08em;}
+  .portfolio-body h4{font-size:17px; margin:10px 0 8px;}
+  .portfolio-body p{font-size:13.5px; color:var(--muted); margin-bottom:14px;}
+  .portfolio-body .actions{
+    display:flex; gap:10px;
+    padding-top:14px; border-top:1px solid var(--line);
+  }
+  .portfolio-body .actions .btn{
+    flex:1; justify-content:center;
+    padding:10px 14px; font-size:13px;
+  }
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:linear-gradient(120deg, var(--bg-alt-2), var(--bg));
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:56px 48px;
+    display:flex; align-items:center; justify-content:space-between; gap:30px; flex-wrap:wrap;
+  }
+  .cta-banner h2{font-size:clamp(1.5rem,3vw,2.1rem); max-width:520px;}
+  .cta-banner p{color:var(--muted); margin-top:10px; max-width:480px;}
+
+  /* ---------- Kontak ---------- */
+  .kontak-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px;}
+  @media (max-width:860px){.kontak-grid{grid-template-columns:1fr;}}
+  .kontak-info .item{margin-bottom:26px;}
+  .kontak-info .item .lbl{font-family:'Space Mono'; font-size:11.5px; color:var(--teal); letter-spacing:.1em; margin-bottom:6px;}
+  .kontak-info .item .val{font-size:16px;}
+  form{display:flex; flex-direction:column; gap:16px;}
+  .field{display:flex; flex-direction:column; gap:8px;}
+  label{font-size:12.5px; color:var(--muted); font-family:'Space Mono'; letter-spacing:.04em;}
+  input, textarea, select{
+    background:var(--bg-alt); border:1px solid var(--line);
+    border-radius:10px; padding:13px 16px; color:var(--ink);
+    font-family:'Space Grotesk'; font-size:14.5px;
+    outline:none; transition:border-color .2s ease;
+  }
+  input:focus, textarea:focus, select:focus{border-color:var(--accent);}
+  textarea{resize:vertical; min-height:110px;}
+  .form-note{font-size:12.5px; color:var(--muted); margin-top:2px;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line); padding:50px 0 30px;}
+  .foot-grid{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:30px;}
+  .foot-brand p{color:var(--muted); font-size:13.5px; margin-top:12px; max-width:280px;}
+  .foot-links{display:flex; gap:60px; flex-wrap:wrap;}
+  .foot-col h5{font-family:'Space Mono'; font-size:11.5px; color:var(--muted); letter-spacing:.1em; margin-bottom:14px;}
+  .foot-col a{display:block; font-size:14px; color:var(--ink); margin-bottom:10px; opacity:.85;}
+  .foot-col a:hover{color:var(--accent);}
+  .foot-bottom{
+    margin-top:50px; padding-top:24px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; color:var(--muted); font-size:12.5px; flex-wrap:wrap; gap:10px;
+  }
+
+  ::-webkit-scrollbar{width:10px;}
+  ::-webkit-scrollbar-track{background:var(--bg);}
+  ::-webkit-scrollbar-thumb{background:var(--bg-alt-2); border-radius:10px;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#beranda" class="logo">
+      <span class="eyes"><span></span><span></span></span>
+      <span class="name">Tuyul<b> Digital</b></span>
+    </a>
+    <div class="navlinks">
+      <a href="#tentang">Tentang</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#portofolio">Portofolio</a>
+      <a href="#proses">Proses</a>
+      <a href="#paket">Paket</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+    <a href="#kontak" class="nav-cta desktop-only">Konsultasi Gratis</a>
+    <button class="burger" id="burger" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#tentang">Tentang</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#portofolio">Portofolio</a>
+    <a href="#proses">Proses</a>
+    <a href="#paket">Paket</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="#kontak">Kontak</a>
+  </div>
+</header>
+
+<section class="hero" id="beranda">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow"><span class="eyes"><span></span><span></span></span> Jasa Website &amp; Landing Page</div>
+        <h1>Bisnismu butuh website?<br>Panggil <em>tuyul</em>-nya.</h1>
+        <p class="lede">PT Tuyul Digital bikin website company profile dan landing page yang kerjanya gesit, senyap, dan nggak pernah kelihatan capek — supaya kamu bisa fokus jualan, bukan mikirin coding.</p>
+        <div class="hero-actions">
+          <a href="#kontak" class="btn btn-primary">Konsultasi Gratis →</a>
+          <a href="#layanan" class="btn btn-ghost">Lihat Layanan</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="eyes"><span></span><span></span></div>
+        <div class="ghost-line"><span>Status proyek</span><b>Dikerjakan senyap</b></div>
+        <div class="ghost-line"><span>Rata-rata rilis landing page</span><b>3 hari kerja</b></div>
+        <div class="ghost-line"><span>Revisi</span><b>Sampai kamu puas</b></div>
+        <div class="ghost-line"><span>Yang keliatan cuma</span><b>Hasilnya</b></div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="num">150+</div><div class="label">Website &amp; landing page yang sudah diluncurkan</div></div>
+      <div class="stat"><div class="num">3 Hari</div><div class="label">Rata-rata waktu pengerjaan landing page</div></div>
+      <div class="stat"><div class="num">40+</div><div class="label">Industri yang pernah kami bantu digital</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <div class="tentang-grid">
+      <div class="reveal">
+        <div class="eyebrow">Tentang Kami</div>
+        <h2 style="font-size:clamp(1.8rem,3.4vw,2.4rem); margin-bottom:22px;">Kenapa namanya "Tuyul"?</h2>
+        <p>Dalam cerita rakyat, tuyul dikenal kecil, cepat, dan kerjanya nggak pernah keliatan — tapi hasilnya selalu terasa. <b>PT Tuyul Digital</b> mengambil semangat itu untuk cara kami bekerja: tim kecil, gesit, dan fokus penuh menyelesaikan satu hal — website dan landing page yang bikin bisnismu terlihat lebih besar dari sebenarnya.</p>
+        <p>Kami percaya proses pembuatan website nggak harus ribet dan berbulan-bulan. Cukup brief yang jelas, komunikasi yang jujur, dan tim yang tahu persis apa yang mereka kerjakan.</p>
+        <p>Sampai hari ini, kami sudah membantu UMKM, startup, dan bisnis jasa membangun kehadiran digital yang rapi — tanpa drama, tanpa bahasa teknis yang bikin pusing.</p>
+      </div>
+      <div class="value-list reveal">
+        <div class="value-item">
+          <div class="mark">01</div>
+          <div><h4>Cepat tanpa terburu-buru</h4><p>Timeline jelas dari awal, progres bisa kamu pantau, tanpa kejutan di akhir.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="mark">02</div>
+          <div><h4>Desain yang dipikirkan, bukan template asal tempel</h4><p>Setiap layout disesuaikan dengan karakter bisnis dan tujuan halamannya.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="mark">03</div>
+          <div><h4>Harga transparan</h4><p>Satu paket, satu harga. Nggak ada biaya siluman yang muncul belakangan.</p></div>
+        </div>
+        <div class="value-item">
+          <div class="mark">04</div>
+          <div><h4>Tetap ada setelah launching</h4><p>Support dan maintenance tersedia, bukan cuma kirim file lalu menghilang.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="layanan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Layanan</div>
+      <h2>Satu tim, empat cara bikin bisnismu tampil digital</h2>
+      <p>Semua layanan dikerjakan in-house — mulai dari desain, penulisan konten, sampai development.</p>
+    </div>
+    <div class="service-grid reveal">
+      <div class="service-card">
+        <div class="tag">COMPANY PROFILE</div>
+        <h3>Website Company Profile</h3>
+        <p>Wajah resmi bisnismu di internet. Rapi, kredibel, dan mudah diupdate.</p>
+        <ul>
+          <li>Struktur halaman custom</li>
+          <li>Optimasi tampilan mobile</li>
+          <li>Terintegrasi Google Maps &amp; kontak</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="tag">CONVERSION</div>
+        <h3>Landing Page</h3>
+        <p>Satu halaman, satu tujuan — mengubah pengunjung jadi leads atau pembeli.</p>
+        <ul>
+          <li>Copywriting berorientasi konversi</li>
+          <li>Form &amp; tombol CTA terintegrasi WhatsApp</li>
+          <li>Cocok untuk campaign &amp; product launch</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="tag">E-COMMERCE</div>
+        <h3>Toko Online</h3>
+        <p>Katalog produk, keranjang belanja, dan pembayaran dalam satu website.</p>
+        <ul>
+          <li>Manajemen produk mandiri</li>
+          <li>Integrasi metode pembayaran</li>
+          <li>Siap untuk skala jangka panjang</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="tag">JANGKA PANJANG</div>
+        <h3>Maintenance &amp; SEO</h3>
+        <p>Website tetap aman, cepat, dan mudah ditemukan di pencarian Google.</p>
+        <ul>
+          <li>Update rutin &amp; backup berkala</li>
+          <li>Optimasi kecepatan halaman</li>
+          <li>Laporan performa bulanan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portofolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Portofolio</div>
+      <h2>Sebagian jejak yang sudah kami kerjakan</h2>
+      <p>Studi kasus di bawah adalah contoh cakupan proyek — ganti dengan proyek asli klienmu sebelum publish.</p>
+    </div>
+
+    <div class="filter-tabs reveal">
+      <button class="filter-tab active" data-filter="all">Semua</button>
+      <button class="filter-tab" data-filter="profile">Company Profile</button>
+      <button class="filter-tab" data-filter="landing">Landing Page</button>
+      <button class="filter-tab" data-filter="ecom">Toko Online</button>
+    </div>
+
+    <div class="portfolio-grid reveal">
+      <div class="portfolio-card" data-cat="profile">
+        <div class="portfolio-thumb t-1"><span class="eyes"><span></span><span></span></span></div>
+        <div class="portfolio-body">
+          <div class="tag">COMPANY PROFILE</div>
+          <h4>Studio Arsitektur Ruang Batas</h4>
+          <p>Website portofolio proyek arsitektur dengan galeri visual dan halaman layanan.</p>
+          <div class="actions">
+            <a href="#kontak" class="btn btn-primary">Pesan</a>
+            <a href="#" class="btn btn-ghost">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" data-cat="landing">
+        <div class="portfolio-thumb t-2"><span class="eyes"><span></span><span></span></span></div>
+        <div class="portfolio-body">
+          <div class="tag">LANDING PAGE</div>
+          <h4>Peluncuran Kelas Online Mentor Nusantara</h4>
+          <p>Landing page pendaftaran kelas dengan form leads terhubung WhatsApp.</p>
+          <div class="actions">
+            <a href="#kontak" class="btn btn-primary">Pesan</a>
+            <a href="#" class="btn btn-ghost">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" data-cat="ecom">
+        <div class="portfolio-thumb"><img src="images/absensi-qr.png" alt="Toko Kerajinan Kayu Amara Craft"><span class="eyes"><span></span><span></span></span></div>
+        <div class="portfolio-body">
+          <div class="tag">TOKO ONLINE</div>
+          <h4>Toko Kerajinan Kayu Amara Craft</h4>
+          <p>Katalog produk, keranjang belanja, dan integrasi pembayaran untuk brand kerajinan lokal.</p>
+          <div class="actions">
+            <a href="#kontak" class="btn btn-primary">Pesan</a>
+            <a href="#" class="btn btn-ghost">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" data-cat="profile">
+        <div class="portfolio-thumb t-4"><span class="eyes"><span></span><span></span></span></div>
+        <div class="portfolio-body">
+          <div class="tag">COMPANY PROFILE</div>
+          <h4>Klinik Gigi Senyum Sehat</h4>
+          <p>Profil layanan klinik lengkap dengan jadwal dokter dan reservasi online.</p>
+          <div class="actions">
+            <a href="#kontak" class="btn btn-primary">Pesan</a>
+            <a href="#" class="btn btn-ghost">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" data-cat="landing">
+        <div class="portfolio-thumb t-5"><span class="eyes"><span></span><span></span></span></div>
+        <div class="portfolio-body">
+          <div class="tag">LANDING PAGE</div>
+          <h4>Campaign Diskon Kopi Kedai Senja</h4>
+          <p>Landing page promo musiman untuk mendorong pemesanan lewat aplikasi pesan-antar.</p>
+          <div class="actions">
+            <a href="#kontak" class="btn btn-primary">Pesan</a>
+            <a href="#" class="btn btn-ghost">Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-card" data-cat="ecom">
+        <div class="portfolio-thumb t-6"><span class="eyes"><span></span><span></span></span></div>
+        <div class="portfolio-body">
+          <div class="tag">TOKO ONLINE</div>
+          <h4>Fashion Label Kain &amp; Rupa</h4>
+          <p>Toko online koleksi pakaian dengan filter kategori dan sistem stok otomatis.</p>
+          <div class="actions">
+            <a href="#kontak" class="btn btn-primary">Pesan</a>
+            <a href="#" class="btn btn-ghost">Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Proses Kerja</div>
+      <h2>Enam langkah, dari brief sampai website tayang</h2>
+      <p>Urutannya tetap sama di setiap proyek — supaya kamu selalu tahu ada di tahap mana.</p>
+    </div>
+    <div class="proses-list reveal">
+      <div class="proses-item">
+        <div class="step-num">01</div>
+        <div><h4>Konsultasi &amp; Brief</h4><p>Kami gali kebutuhan, target audiens, dan tujuan website kamu lewat diskusi singkat.</p></div>
+      </div>
+      <div class="proses-item">
+        <div class="step-num">02</div>
+        <div><h4>Desain &amp; Wireframe</h4><p>Struktur halaman dan tampilan awal disiapkan untuk disetujui sebelum masuk development.</p></div>
+      </div>
+      <div class="proses-item">
+        <div class="step-num">03</div>
+        <div><h4>Development</h4><p>Tim kami membangun website berdasarkan desain yang sudah disepakati.</p></div>
+      </div>
+      <div class="proses-item">
+        <div class="step-num">04</div>
+        <div><h4>Revisi &amp; QA</h4><p>Pengecekan tampilan di berbagai perangkat, plus ruang revisi sebelum rilis.</p></div>
+      </div>
+      <div class="proses-item">
+        <div class="step-num">05</div>
+        <div><h4>Launching</h4><p>Website resmi tayang dan siap diakses publik.</p></div>
+      </div>
+      <div class="proses-item">
+        <div class="step-num">06</div>
+        <div><h4>Support Berkala</h4><p>Kami tetap standby untuk update, perbaikan, atau penyesuaian kecil setelahnya.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="paket">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Paket Harga</div>
+      <h2>Pilih paket sesuai kebutuhan bisnismu</h2>
+      <p>Harga berikut adalah harga awal untuk gambaran — sesuaikan kembali dengan cakupan proyekmu.</p>
+    </div>
+    <div class="price-grid reveal">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price-tagline">Untuk campaign atau produk baru</div>
+        <div class="price">Rp 2,5jt<span>/proyek</span></div>
+        <ul>
+          <li>1 Landing Page</li>
+          <li>Desain responsif</li>
+          <li>Integrasi tombol WhatsApp</li>
+          <li>2x revisi</li>
+        </ul>
+        <a href="#kontak" class="btn btn-ghost">Pilih Starter</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Business</h3>
+        <div class="price-tagline">Untuk kehadiran resmi bisnis</div>
+        <div class="price">Rp 6jt<span>/proyek</span></div>
+        <ul>
+          <li>Website company profile (s.d. 6 halaman)</li>
+          <li>Desain custom</li>
+          <li>Optimasi SEO dasar</li>
+          <li>4x revisi</li>
+          <li>Support 30 hari pasca launching</li>
+        </ul>
+        <a href="#kontak" class="btn btn-primary">Pilih Business</a>
+      </div>
+      <div class="price-card">
+        <h3>Custom</h3>
+        <div class="price-tagline">Untuk toko online &amp; kebutuhan khusus</div>
+        <div class="price">Hubungi Kami</div>
+        <ul>
+          <li>Toko online / sistem khusus</li>
+          <li>Integrasi pembayaran</li>
+          <li>Maintenance bulanan</li>
+          <li>Revisi menyesuaikan cakupan</li>
+        </ul>
+        <a href="#kontak" class="btn btn-ghost">Diskusikan Kebutuhan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimoni">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Testimoni</div>
+      <h2>Kata mereka yang sudah dibantu</h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <q>Proses cepat dan komunikasinya enak. Landing page kami jadi dalam 3 hari, hasil akhir sesuai brief.</q>
+        <div class="testi-who">
+          <div class="avatar">RS</div>
+          <div><div class="nm">Rani S.</div><div class="role">Pemilik Usaha Kuliner</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <q>Website company profile kami sekarang lebih rapi dan gampang diupdate sendiri. Timnya sabar jawab pertanyaan.</q>
+        <div class="testi-who">
+          <div class="avatar">AH</div>
+          <div><div class="nm">Andri H.</div><div class="role">Founder Jasa Konsultasi</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <q>Harganya jelas dari awal, nggak ada biaya tambahan mendadak. Support setelah launching juga responsif.</q>
+        <div class="testi-who">
+          <div class="avatar">DP</div>
+          <div><div class="nm">Dewi P.</div><div class="role">Pemilik Toko Online</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta-mid">
+  <div class="wrap">
+    <div class="cta-banner reveal">
+      <div>
+        <h2>Siap kirim tuyul bekerja untuk bisnismu?</h2>
+        <p>Ceritakan kebutuhanmu, kami balas dengan rencana kerja dan estimasi biaya — tanpa komitmen di awal.</p>
+      </div>
+      <a href="#kontak" class="btn btn-primary">Konsultasi Gratis →</a>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Kontak</div>
+      <h2>Ceritakan proyekmu ke kami</h2>
+      <p>Isi form di bawah atau hubungi kami langsung lewat WhatsApp dan email.</p>
+    </div>
+    <div class="kontak-grid reveal">
+      <div class="kontak-info">
+        <div class="item">
+          <div class="lbl">WHATSAPP</div>
+          <div class="val">+62 812-3456-7890</div>
+        </div>
+        <div class="item">
+          <div class="lbl">EMAIL</div>
+          <div class="val">halo@tuyuldigital.id</div>
+        </div>
+        <div class="item">
+          <div class="lbl">JAM OPERASIONAL</div>
+          <div class="val">Senin–Sabtu, 09.00–18.00 WIB</div>
+        </div>
+        <div class="item">
+          <div class="lbl">KANTOR</div>
+          <div class="val">Jakarta, Indonesia</div>
+        </div>
+      </div>
+      <form onsubmit="return handleSubmit(event)">
+        <div class="field">
+          <label for="nama">NAMA</label>
+          <input type="text" id="nama" placeholder="Nama lengkap" required>
+        </div>
+        <div class="field">
+          <label for="kontak-input">EMAIL / WHATSAPP</label>
+          <input type="text" id="kontak-input" placeholder="Email atau nomor WhatsApp" required>
+        </div>
+        <div class="field">
+          <label for="layanan-select">LAYANAN YANG DIBUTUHKAN</label>
+          <select id="layanan-select">
+            <option>Website Company Profile</option>
+            <option>Landing Page</option>
+            <option>Toko Online</option>
+            <option>Maintenance &amp; SEO</option>
+            <option>Belum yakin, mau konsultasi dulu</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pesan">CERITAKAN KEBUTUHANMU</label>
+          <textarea id="pesan" placeholder="Contoh: saya butuh landing page untuk peluncuran produk baru bulan depan..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="justify-content:center;">Kirim Pesan →</button>
+        <div class="form-note" id="formNote">Klik kirim untuk melanjutkan percakapan lewat WhatsApp — nomor tujuan masih contoh, ganti dulu di kode sebelum dipakai live.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#beranda" class="logo">
+          <span class="eyes"><span></span><span></span></span>
+          <span class="name">Tuyul<b> Digital</b></span>
+        </a>
+        <p>Jasa pembuatan website dan landing page yang gesit, rapi, dan fokus pada hasil.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>NAVIGASI</h5>
+          <a href="#tentang">Tentang</a>
+          <a href="#layanan">Layanan</a>
+          <a href="#paket">Paket Harga</a>
+          <a href="#kontak">Kontak</a>
+        </div>
+        <div class="foot-col">
+          <h5>LAYANAN</h5>
+          <a href="#layanan">Company Profile</a>
+          <a href="#layanan">Landing Page</a>
+          <a href="#layanan">Toko Online</a>
+          <a href="#layanan">Maintenance &amp; SEO</a>
+        </div>
+        <div class="foot-col">
+          <h5>SOSIAL</h5>
+          <a href="#">Instagram</a>
+          <a href="#">LinkedIn</a>
+          <a href="#">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 PT Tuyul Digital. Semua hak dilindungi.</span>
+      <span>Dibuat senyap, dikerjakan serius.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // filter portofolio
+  const tabs = document.querySelectorAll('.filter-tab');
+  const cards = document.querySelectorAll('.portfolio-card');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (filter === 'all' || card.dataset.cat === filter) ? '' : 'none';
+      });
+    });
+  });
+
+  // form handler — kirim isian ke WhatsApp
+  const WHATSAPP_NUMBER = "62812xxxxxxx"; // ganti dengan nomor WhatsApp bisnis asli (format: kode negara + nomor, tanpa + / spasi)
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const nama = document.getElementById('nama').value.trim();
+    const kontak = document.getElementById('kontak-input').value.trim();
+    const layanan = document.getElementById('layanan-select').value;
+    const pesan = document.getElementById('pesan').value.trim();
+
+    const teks =
+`Halo Tuyul Digital, saya mau konsultasi:
+
+Nama: ${nama}
+Email/WhatsApp: ${kontak}
+Layanan: ${layanan}
+Kebutuhan: ${pesan || "-"}`;
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(teks)}`;
+
+    const note = document.getElementById('formNote');
+    note.textContent = "Membuka WhatsApp dengan pesanmu…";
+    note.style.color = "var(--accent)";
+
+    window.open(url, '_blank');
+    return false;
+  }
+</script>
+
+</body>
+</html>
